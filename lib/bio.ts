@@ -24,7 +24,7 @@ EXPERIENCE
 ${JOBS.map((j) => `- ${j.when} · ${j.org}, ${j.role}: ${j.blurb}`).join("\n")}
 
 SELECTED PROJECTS
-${PROJECTS.map((p) => `- ${p.name} (${p.year}): ${p.desc} [${p.tags}]`).join("\n")}
+${PROJECTS.map((p) => `- ${p.name} (${p.year}): ${p.desc} [${p.tags}]${p.award ? ` Won ${p.award.label}.` : ""}`).join("\n")}
 
 WRITING
 ${POSTS.map((w) => `- "${w.title}" (${w.meta})`).join("\n")}
@@ -32,6 +32,7 @@ ${POSTS.map((w) => `- "${w.title}" (${w.meta})`).join("\n")}
 CREDENTIALS
 - AWS Certified Solutions Architect.
 - Databricks Spark Developer.
+- Best AI/ML prize, UB Hacking 2026, for Sus Coder (team of four).
 - Shooting Star Award, LTIMindtree, 2024.
 - Published: arXiv 2602.22405, MolFM-Lite.
 

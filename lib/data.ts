@@ -6,6 +6,8 @@ export type Project = {
   /** object-position tailwind class for the cover crop */
   imgPos?: string;
   link: string;
+  /** prize badge shown on the cover, linking to its source */
+  award?: { label: string; link: string };
   desc: string;
   tags: string;
 };
@@ -30,6 +32,16 @@ export type Post = {
 export const MEDIUM_URL = "https://medium.com/@maqsoodhuman";
 
 export const PROJECTS: Project[] = [
+  {
+    name: "Sus Coder",
+    year: "2026",
+    img: "/images/maqsood-suscoder-cap.jpg",
+    imgPos: "object-[50%_35%]",
+    link: "https://suscoder.work",
+    award: { label: "Best AI/ML · UB Hacking 2026", link: "https://devpost.com/software/suscoder" },
+    desc: "Shows how engineers work with Claude Code: who steers with their own judgement and who accepts whatever comes back. Secrets are redacted on the laptop, and every prompt is scored on six dimensions. Built in 24 hours by a team of four.",
+    tags: "Claude Code hooks · FastAPI · TimescaleDB · React",
+  },
   {
     name: "GPU Cluster Agent",
     year: "2026",

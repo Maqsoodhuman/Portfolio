@@ -30,6 +30,7 @@ export function LimeMarquee() {
 const STRIP: Array<{ img: string; pos?: string; cap: string }> = [
   { img: "/images/maqsood-detroit.png", pos: "object-[38%_15%]", cap: "Detroit riverfront, 2025" },
   { img: "/images/maqsood-dl.jpg", pos: "object-[45%_30%]", cap: "Presenting MedRoute, UB, 2026" },
+  { img: "/images/maqsood-suscoder-team.jpg", pos: "object-[50%_45%]", cap: "Winning Best AI/ML, UB Hacking, 2026" },
   { img: "/images/maqsood-car.jpg", pos: "object-[45%_45%]", cap: "CAVAS Lab, autonomous vehicle, 2026" },
   { img: "/images/maqsood-redflag.jpg", pos: "object-[50%_40%]", cap: "Demoing Red Flag, Buffalo, 2025" },
   { img: "/images/maqsood-dunes.jpg", pos: "object-[50%_42%]", cap: "Off duty, the dunes, 2025" },
@@ -201,16 +202,27 @@ export function Projects() {
             </div>
           );
           return p.link ? (
-            <a
-              key={p.name}
-              href={p.link}
-              data-rv
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group block rounded-lg focus-visible:[outline:2px_solid_var(--accent)] focus-visible:[outline-offset:4px]"
-            >
-              {card}
-            </a>
+            <div key={p.name} data-rv className="group relative">
+              <a
+                href={p.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block rounded-lg focus-visible:[outline:2px_solid_var(--accent)] focus-visible:[outline-offset:4px]"
+              >
+                {card}
+              </a>
+              {p.award && (
+                <a
+                  href={p.award.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-jet absolute left-3 top-3 rounded-full bg-[#c8f542] px-3 py-1.5 text-[11px] font-medium text-[#0d0f0c] hover:underline focus-visible:[outline:2px_solid_#0d0f0c] group-hover:[transform:translateY(-8px)]"
+                  style={{ transition: "transform .4s cubic-bezier(.19,1,.22,1)" }}
+                >
+                  {p.award.label} ↗
+                </a>
+              )}
+            </div>
           ) : (
             <div key={p.name} data-rv className="group rounded-lg">
               {card}
@@ -247,6 +259,7 @@ export function TechMarquee() {
 const CHIPS = [
   "AWS Certified Solutions Architect",
   "Databricks Spark Developer",
+  "Best AI/ML, UB Hacking ’26",
   "Shooting Star Award, LTIMindtree ’24",
   "arXiv 2602.22405 · MolFM-Lite",
 ];
