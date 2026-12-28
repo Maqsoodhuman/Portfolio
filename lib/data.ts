@@ -31,6 +31,14 @@ export const MEDIUM_URL = "https://medium.com/@maqsoodhuman";
 
 export const PROJECTS: Project[] = [
   {
+    name: "GPU Cluster Agent",
+    year: "2026",
+    img: "/images/maqsood-gpu-agent.jpg",
+    link: "https://gpu-cluster-agent.fly.dev",
+    desc: "Live demo: break a GPU in a simulated 64-GPU rack and watch two AI agents find the cause and move the training job. Safety rules check every action, and you approve before a node is taken out of service.",
+    tags: "LangGraph · vLLM · LoRA · Triton",
+  },
+  {
     name: "Neural Observatory",
     year: "2026",
     img: "/images/maqsood-neural.png",
