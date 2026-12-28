@@ -77,13 +77,6 @@ export const PROJECTS: Project[] = [
     tags: "Gemma2-9B · FAISS · PrimeKG",
   },
   {
-    name: "PriceWatch",
-    year: "2026",
-    link: "https://github.com/Maqsoodhuman/pricewatch",
-    desc: "AI-powered Amazon price intelligence agent: fault-tolerant, containerized, with n8n orchestration and a real-time webhook dashboard.",
-    tags: "Playwright · GPT-4o-mini · ChromaDB",
-  },
-  {
     name: "MolFM-Lite",
     year: "2025",
     link: "https://arxiv.org/abs/2602.22405",
