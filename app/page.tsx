@@ -11,12 +11,13 @@ import {
   TechMarquee,
   Timeline,
   Writing,
+  Faq,
   Contact,
 } from "@/components/Sections";
 
 export default function Home() {
   return (
-    <div id="root" className="overflow-x-hidden">
+    <main id="root" className="overflow-x-hidden">
       <Hero />
       <LimeMarquee />
       <Signature />
@@ -27,9 +28,10 @@ export default function Home() {
       <TechMarquee />
       <Timeline />
       <Writing />
+      <Faq />
       <Contact />
       <ScrollFx />
       <ChatWidget />
-    </div>
+    </main>
   );
 }

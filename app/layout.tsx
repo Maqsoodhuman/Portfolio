@@ -8,12 +8,16 @@ import {
   Instrument_Serif,
 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { MEDIUM_URL, PROJECTS, SITE_URL } from "@/lib/data";
 import "./globals.css";
 
+// Only Archivo and Barlow appear in the first mobile screen. Preloading the
+// rest delays the hero image.
 const anton = Anton({
   variable: "--font-anton-v",
   weight: "400",
   subsets: ["latin"],
+  preload: false,
 });
 
 const archivo = Archivo({
@@ -33,12 +37,14 @@ const caveat = Caveat({
   variable: "--font-caveat-v",
   weight: "600",
   subsets: ["latin"],
+  preload: false,
 });
 
 const jetbrains = JetBrains_Mono({
   variable: "--font-jet-v",
   weight: ["400", "500"],
   subsets: ["latin"],
+  preload: false,
 });
 
 const instrument = Instrument_Serif({
@@ -46,18 +52,19 @@ const instrument = Instrument_Serif({
   weight: "400",
   style: ["normal", "italic"],
   subsets: ["latin"],
+  preload: false,
 });
 
+const siteTitle = "Mohammed Maqsood Ahmed | Senior AI-Cloud Engineer";
 const siteDescription =
-  "Portfolio of Mohammed Maqsood Ahmed, Senior AI-Cloud Engineer. AI, LLMs, edge inference and cloud systems.";
+  "Mohammed Maqsood Ahmed is a Senior AI-Cloud Engineer in Buffalo, NY, building edge inference for drones, LLM applications and AWS cloud platforms.";
 
-// metadataBase lets OpenGraph/Twitter image paths resolve to absolute URLs.
+// metadataBase lets relative URLs (canonical, OpenGraph) resolve to absolute.
 // Override with NEXT_PUBLIC_SITE_URL for preview deploys.
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://maqsoodhuman.com"
-  ),
-  title: "Maqsood Ahmed, Senior AI-Cloud Engineer",
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "/" },
+  title: siteTitle,
   description: siteDescription,
   keywords: [
     "Mohammed Maqsood Ahmed",
@@ -75,22 +82,16 @@ export const metadata: Metadata = {
   creator: "Mohammed Maqsood Ahmed",
   openGraph: {
     type: "profile",
-    title: "Maqsood Ahmed, Senior AI-Cloud Engineer",
+    title: siteTitle,
     description: siteDescription,
     siteName: "Mohammed Maqsood Ahmed, Portfolio",
     locale: "en_US",
-    images: [
-      {
-        url: "/images/maqsood-detroit.png",
-        alt: "Mohammed Maqsood Ahmed",
-      },
-    ],
+    url: "/",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Maqsood Ahmed, Senior AI-Cloud Engineer",
+    title: siteTitle,
     description: siteDescription,
-    images: ["/images/maqsood-detroit.png"],
   },
   robots: {
     index: true,
@@ -103,9 +104,6 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  icons: {
-    icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d0f0c'/%3E%3Ctext x='32' y='42' font-family='Arial Black,sans-serif' font-weight='900' font-size='26' fill='%23c8f542' text-anchor='middle'%3EMA%3C/text%3E%3C/svg%3E",
-  },
 };
 
 export const viewport: Viewport = {
@@ -113,22 +111,82 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
+const personId = `${SITE_URL}/#person`;
+
 const personJsonLd = {
-  "@context": "https://schema.org",
   "@type": "Person",
+  "@id": personId,
   name: "Mohammed Maqsood Ahmed",
+  alternateName: "Maqsood Ahmed",
+  description: siteDescription,
+  image: `${SITE_URL}/images/person-cutout.png`,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Buffalo",
+    addressRegion: "NY",
+    addressCountry: "US",
+  },
+  worksFor: [
+    { "@type": "Organization", name: "Kuiper Lab" },
+    { "@type": "Organization", name: "IAIMS" },
+  ],
+  affiliation: { "@type": "CollegeOrUniversity", name: "University at Buffalo" },
+  hasCredential: ["AWS Certified Solutions Architect", "Databricks Spark Developer"].map(
+    (name) => ({ "@type": "EducationalOccupationalCredential", name })
+  ),
+  award: ["Best AI/ML, UB Hacking 2026", "Shooting Star Award, LTIMindtree, 2024"],
   jobTitle: "Senior AI-Cloud Engineer",
   email: "mailto:maqsoodhuman@gmail.com",
-  url: "https://maqsoodhuman.com",
+  url: SITE_URL,
   sameAs: [
     "https://linkedin.com/in/maqsoodhuman",
     "https://github.com/Maqsoodhuman",
+    MEDIUM_URL,
   ],
   knowsAbout: [
     "Artificial Intelligence",
     "Large Language Models",
     "Edge Inference",
     "Cloud Systems",
+  ],
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: "Mohammed Maqsood Ahmed",
+      inLanguage: "en-US",
+      publisher: { "@id": personId },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${SITE_URL}/#profile`,
+      url: SITE_URL,
+      name: siteTitle,
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      mainEntity: { "@id": personId },
+    },
+    personJsonLd,
+    {
+      "@type": "ItemList",
+      name: "Projects",
+      itemListElement: PROJECTS.map((p, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": p.link.includes("arxiv.org") ? "ScholarlyArticle" : "CreativeWork",
+          name: p.name,
+          url: p.link,
+          description: p.desc,
+          dateCreated: p.year,
+          contributor: { "@id": personId },
+        },
+      })),
+    },
   ],
 };
 
@@ -145,7 +203,7 @@ export default function RootLayout({
       <body>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
         {children}
         <Analytics />
