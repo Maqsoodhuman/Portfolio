@@ -130,7 +130,7 @@ export default function Hero() {
 
       {/* left column */}
       <div className="relative z-[5] flex max-w-full flex-col px-5 pt-6 sm:px-7 sm:pt-7 lg:max-w-[540px] lg:pl-[clamp(36px,6vw,90px)] lg:pr-0 lg:pt-[clamp(28px,5.5vh,64px)]">
-        <div className="font-barlow flex items-center gap-3 text-[17px] font-bold tracking-[2.5px] text-[#5c7c00] sm:text-[19px] lg:text-[21px]">
+        <div className="font-barlow flex items-center gap-3 text-[17px] font-bold tracking-[2.5px] text-[#557300] sm:text-[19px] lg:text-[21px]">
           <span aria-hidden="true" className="relative flex h-2.5 w-2.5 flex-none">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--lime)] opacity-60" />
             <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#5c7c00]" />
@@ -138,6 +138,7 @@ export default function Hero() {
           SENIOR AI-CLOUD ENGINEER
         </div>
         <h1 className="mt-4 font-sans text-[clamp(52px,6vw,88px)] font-black italic uppercase leading-[.98] tracking-[-2px] text-[#141618]">
+          <span className="sr-only">Mohammed Maqsood Ahmed, Senior AI-Cloud Engineer. </span>
           Engineer.
           <br />
           Thinker.
@@ -172,7 +173,7 @@ export default function Hero() {
 
         <div className="mt-[clamp(20px,4vh,44px)] flex flex-col gap-[clamp(14px,2.6vh,26px)] pb-10">
           <div>
-            <div className="font-barlow flex items-center gap-3 text-xs font-bold tracking-[2.2px] text-[#7b7d80] after:h-px after:w-12 after:bg-gradient-to-r after:from-[#b9bab8] after:to-transparent after:content-['']">
+            <div className="font-barlow flex items-center gap-3 text-xs font-bold tracking-[2.2px] text-[#64666a] after:h-px after:w-12 after:bg-gradient-to-r after:from-[#b9bab8] after:to-transparent after:content-['']">
               TECH STACK
             </div>
             <div className="mt-3.5 flex flex-wrap items-center gap-5">
@@ -192,7 +193,7 @@ export default function Hero() {
             </div>
           </div>
           <div>
-            <div className="font-barlow flex items-center gap-3 text-xs font-bold tracking-[2.2px] text-[#7b7d80] after:h-px after:w-12 after:bg-gradient-to-r after:from-[#b9bab8] after:to-transparent after:content-['']">
+            <div className="font-barlow flex items-center gap-3 text-xs font-bold tracking-[2.2px] text-[#64666a] after:h-px after:w-12 after:bg-gradient-to-r after:from-[#b9bab8] after:to-transparent after:content-['']">
               LET&apos;S CONNECT
             </div>
             <div className="mt-3.5 flex gap-4">
@@ -255,7 +256,9 @@ export default function Hero() {
         alt="Portrait of Mohammed Maqsood Ahmed, Senior AI-Cloud Engineer"
         width={1006}
         height={935}
-        priority
+        sizes="(max-width: 1023px) 80vw, 82vh"
+        loading="eager"
+        fetchPriority="high"
         className="hero-img-m pointer-events-none absolute bottom-0 left-[56.5%] z-[4] h-[76vh] max-h-[900px] min-h-[480px] w-auto drop-shadow-[0_18px_40px_rgba(0,0,0,.35)]"
       />
 

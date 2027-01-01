@@ -28,6 +28,10 @@ export type Post = {
   url?: string;
 };
 
+/** Canonical origin. The apex domain redirects to www. */
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.maqsoodhuman.com";
+
 /** Medium profile: update the handle if it differs. */
 export const MEDIUM_URL = "https://medium.com/@maqsoodhuman";
 
@@ -139,6 +143,30 @@ export const POSTS: Post[] = [
     title: "What a 2M-event day teaches you about pipeline design",
     meta: "CLOUD",
     read: "7 min",
+  },
+];
+
+/** Visible on the page and in llms.txt. Every claim must match lib/bio.ts. */
+export const FAQS = [
+  {
+    q: "Who is Mohammed Maqsood Ahmed?",
+    a: "Mohammed Maqsood Ahmed is a Senior AI-Cloud Engineer based in Buffalo, NY, with 4+ years in production. The work covers edge inference on drones, LLM applications and cloud platforms.",
+  },
+  {
+    q: "What is Maqsood working on now?",
+    a: "Three roles: Agentic & Edge AI Engineer at Kuiper Lab, Lead Technical Advisor at IAIMS for a multi-agent AI governance pipeline, and AI researcher at the University at Buffalo.",
+  },
+  {
+    q: "What does Maqsood specialize in?",
+    a: "Multimodal models and LLMs, RAG, real-time edge inference, and event-driven AWS. Regular tools include PyTorch, LangChain, Databricks, Spark, Docker, Kubernetes, Terraform and ROS 2.",
+  },
+  {
+    q: "Has Maqsood published research?",
+    a: "Yes. Maqsood is a co-author of MolFM-Lite (arXiv 2602.22405), a multimodal model for molecular property prediction that combines 1D, 2D and 3D molecular representations.",
+  },
+  {
+    q: "Is Maqsood available for hire?",
+    a: "Yes, for full-time roles, freelance work and talks. Use the email or LinkedIn link in the contact section of this site.",
   },
 ];
 

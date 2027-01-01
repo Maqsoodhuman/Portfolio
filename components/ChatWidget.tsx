@@ -68,7 +68,7 @@ export default function ChatWidget() {
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        aria-label={open ? "Close chat" : "Chat with Maqsood"}
+        aria-label={open ? "Close chat" : undefined}
         className="fixed bottom-5 right-5 z-[60] flex items-center gap-2.5 rounded-full bg-[#c8f542] px-5 py-3.5 text-[14px] font-bold tracking-[.5px] text-[#0d0f0c] shadow-[0_8px_28px_rgba(200,245,66,.4)] transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0d0f0c]"
       >
         <span className="relative flex h-2.5 w-2.5">
@@ -174,7 +174,7 @@ export default function ChatWidget() {
               }}
               maxLength={600}
               placeholder="Ask about my work…"
-              className="max-h-24 flex-1 resize-none rounded-xl border border-[#232720] bg-[#12150f] px-3.5 py-2.5 text-[13.5px] text-[#eef1e8] placeholder:text-[#5f6959] focus:border-[#c8f542] focus:outline-none"
+              className="max-h-24 flex-1 resize-none rounded-xl border border-[#232720] bg-[#12150f] px-3.5 py-2.5 text-[13.5px] text-[#eef1e8] placeholder:text-[#7d8674] focus:border-[#c8f542] focus:outline-none"
             />
             <button
               type="submit"
@@ -187,7 +187,7 @@ export default function ChatWidget() {
               </svg>
             </button>
           </form>
-          <p className="px-4 pb-3 text-center text-[10px] text-[#5f6959]">
+          <p className="px-4 pb-3 text-center text-[10px] text-[#7d8674]">
             AI assistant · answers from Maqsood&rsquo;s public info
           </p>
         </div>

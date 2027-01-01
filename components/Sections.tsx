@@ -7,6 +7,7 @@ import {
   JOBS,
   POSTS,
   MEDIUM_URL,
+  FAQS,
 } from "@/lib/data";
 
 /* ---------- lime marquee ---------- */
@@ -179,7 +180,7 @@ export function Projects() {
                     <span aria-hidden="true" className="font-anton txt-outline select-none text-[110px] leading-[.8]">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className="font-jet mb-1 text-[10px] font-medium uppercase tracking-[.14em] text-[var(--dim)]">
+                    <span className="font-jet mb-1 text-[10px] font-medium uppercase tracking-[.14em] text-[var(--muted)]">
                       {p.year}
                     </span>
                   </div>
@@ -345,6 +346,29 @@ export function Writing() {
             <span aria-hidden="true" className="inline-block text-[var(--accent)] opacity-0 [transform:translateX(-6px)] transition-[transform,opacity] duration-300 group-hover:translate-x-0 group-hover:opacity-100">→</span>
           </span>
         </a>
+      ))}
+    </section>
+  );
+}
+
+/* ---------- faq ---------- */
+export function Faq() {
+  return (
+    <section id="faq" className="mx-auto max-w-[1250px] border-t border-[var(--line)] px-5 py-20 sm:px-8 lg:px-10 lg:py-[120px]">
+      <h2 data-rv className="font-anton mb-10 text-[clamp(54px,6vw,100px)] uppercase leading-[.92] lg:mb-[60px]">
+        Quick
+        <br />
+        <span className="txt-outline">Answers</span>
+      </h2>
+      {FAQS.map(({ q, a }) => (
+        <div
+          key={q}
+          data-rv
+          className="grid grid-cols-1 items-baseline gap-2.5 border-t border-[var(--line)] py-[34px] lg:grid-cols-[2fr_3fr] lg:gap-9"
+        >
+          <h3 className="text-[22px] font-bold text-[var(--fg)] [text-wrap:balance]">{q}</h3>
+          <p className="m-0 text-[15px] leading-[1.65] text-[var(--muted)] [text-wrap:pretty]">{a}</p>
+        </div>
       ))}
     </section>
   );
